@@ -1,0 +1,14 @@
+﻿@model IEnumerable<Product>
+
+<h1>Products</h1>
+
+<div>
+    @foreach(var product in Model)
+    {
+        <div>
+            <h2>@product.Name</h2>
+            <p>Price: @product.Price.ToString("C")</p>
+            <a asp-action="Show" asp-route-id="@product.Id">Show details</a>
+        </div>
+    }
+</div>

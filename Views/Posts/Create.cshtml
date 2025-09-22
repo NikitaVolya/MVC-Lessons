@@ -1,0 +1,18 @@
+﻿@model Post
+
+<h1>Create New Post</h1>
+<form asp-action="Create" method="post">
+    <div>
+        <input asp-for="Title" type="text" placeholder="Title"/>
+        <span asp-validation-for="Title"></span>
+    </div>
+    <div>
+        <textarea asp-for="Content" placeholder="Content"></textarea>
+        <span asp-validation-for="Content"></span>
+    </div>
+    <div>
+        <input asp-for="Author" type="text" placeholder="Author"/>
+        <span asp-validation-for="Author"></span>
+    </div>
+    <button type="submit">Create Post</button>
+</form>

@@ -1,0 +1,35 @@
+﻿@model IEnumerable<TodoItem>
+
+<h1>Task to do</h1>
+<a asp-action="Add">Create new task</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Is Completed</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@(item.IsCompleted ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="ToggleComplete" asp-route-id="@item.Id">
+                        @if (item.IsCompleted) 
+                        { 
+                            <text>Mark as Incomplete</text> 
+                        } 
+                        else 
+                        { 
+                            <text>Mark as Complete</text>
+                        }
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
